@@ -1,6 +1,5 @@
 """
-Telegram-бот: генерация частушек и баллад в стиле Warhammer 40000
-через YandexGPT.
+Telegram-бот: генерация частушек и баллад через YandexGPT.
 
 Готов к запуску и на локальном ПК, и на хостинге:
 - все настройки читаются из переменных окружения (.env локально
@@ -58,7 +57,7 @@ async def ask_yandex(prompt: str, max_tokens: int = 200) -> str:
         "modelUri": f"gpt://{YANDEX_FOLDER_ID}/{YANDEX_MODEL}",
         "completionOptions": {
             "stream": False,
-            "temperature": 0.7,
+            "temperature": 0.8,
             "maxTokens": str(max_tokens),
         },
         "messages": [{"role": "user", "text": prompt}],
@@ -78,21 +77,21 @@ async def ask_yandex(prompt: str, max_tokens: int = 200) -> str:
 async def cmd_start(message: Message):
     kb = ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text="🎼 Частушка про космодесант")],
-            [KeyboardButton(text="📖 Баллада по лору"), KeyboardButton(text="❓ Помощь")],
+            [KeyboardButton(text="🎼 ")],
+            [KeyboardButton(text="📖"), KeyboardButton(text="❓ Помощь")],
         ],
         resize_keyboard=True,
     )
-    await message.answer("Привет, брат-космодесантник! Чем могу помочь?", reply_markup=kb)
+    await message.answer("ПРИВЕТСТВУЮ ?", reply_markup=kb)
 
 
-@dp.message(lambda m: m.text in ("🎼 Частушка про космодесант", "📖 Баллада по лору", "❓ Помощь"))
+@dp.message(lambda m: m.text in ("🎼ПЕСНИ ", "📖БАЛЛАДЫ ", "❓ Помощь"))
 async def handle_buttons(message: Message):
-    if message.text == "🎼 Частушка про космодесант":
+    if message.text == "🎼 ":
         await message.answer("⏳ Генерация запущена, это займёт пару секунд…")
-        await message.answer(await generate_text("про космодесант"))
+        await message.answer(await generate_text(""))
     elif message.text == "📖 Баллада по лору":
-        await message.answer("⏳ Генерирую балладу…")
+        await message.answer("⏳ Генерирую ")
         await message.answer(await generate_text_ballad())
     elif message.text == "❓ Помощь":
         await message.answer(
@@ -104,7 +103,7 @@ async def handle_buttons(message: Message):
 
 @dp.message(Command("chastushki"))
 async def cmd_chastushki(message: Message):
-    topic = (message.text or "").partition(" ")[2].strip() or "про космодесант"
+    topic = (message.text or "").partition(" ")[2].strip() or "В РАБОТЕ"
     await message.answer("⏳ Генерация запущена, это займёт пару секунд…")
     await message.answer(await generate_text(topic))
 
@@ -122,13 +121,16 @@ async def generate_text(prompt: str) -> str:
 
 
 async def generate_text_ballad() -> str:
-    """Генерирует эпическую балладу в духе Warhammer 40000."""
+    """ГЕНЕРИРУЮ()."""
     prompt = (
-        "Напиши эпическую балладу из 8 строк в духе Warhammer 40000 "
-        "про космодесантников и Императора. Только сама баллада, без пояснений."
+        "{user_text}"
+        "{user_text}"
     )
     return await ask_yandex(prompt, max_tokens=400)
 
+import random
+themes = ["про зиму", "про кота", "про работу", "про чай", "про понедельник"]
+prompt = f"Сочини частушку {random.choice(themes)}"
 
 async def main():
     session = AiohttpSession(timeout=60, proxy=PROXY_URL)
