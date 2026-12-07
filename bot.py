@@ -27,14 +27,6 @@ def generate_text(prompt: str) -> str:
         "Content-Type": "application/json",
     }
 
-    full_prompt = (
-        f"Напиши 3 короткие частушки в стиле русского народного фольклора "
-        f"на тему Warhammer 40000. Тема: {prompt}. "
-        f"Каждая частушка — ровно 4 строки, с рифмой, бодрым ритмом, "
-        f"чтобы можно было пропеть под гармошку. Не добавляй пояснений, "
-        f"только сами частушки."
-    )
-
     payload = {
         "modelUri": f"gpt://{YANDEX_FOLDER_ID}/yandexgpt/latest",
         "completionOptions": {
@@ -55,22 +47,6 @@ def generate_text(prompt: str) -> str:
     except Exception as e:
         logging.error(f"Ошибка при запросе к YandexGPT: {e}")
         return "Генерация временно недоступна, ведутся работы. Попробуйте позже."
-
-
-@dp.message(Command("chastushki"))
-async def cmd_chastushki(message: types.Message):
-    # Разбираем текст команды
-    parts = (message.text or "").split(maxsplit=1)
-
-    # Если пользователь написал просто /chastushki без темы
-    if len(parts) < 2:
-        await message.answer(
-            "Укажите тему после команды, например:\n"
-            "/chastushki про космодесант\n"
-            "/chastushki про Тзинча\n"
-            "/chastushki про сервиторов"
-        )
-        return
 
     # Извлекаем тему после команды
     topic = parts[1]
