@@ -1,6 +1,8 @@
 import asyncio
 import logging
-
+import random
+themes = ["про зиму", "про кота", "про работу", "про чай", "про понедельник", "про рыбалку"]
+prompt = f"Сочини частушку {random.choice(themes)}. Стиль — {random.choice(['озорной','грустный','шуточный'])}"
 import requests
 from aiogram import Bot, Dispatcher, types
 from aiogram.client.default import DefaultBotProperties
