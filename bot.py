@@ -14,9 +14,9 @@ from aiogram.types import Message
 
 # ================= НАСТРОЙКИ =================
 BOT_TOKEN = "ВСТАВЬ_ТОКЕН_БОТА"
-YANDEX_IAM_TOKEN =
-YANDEX_FOLDER_ID = 
-MUSIC_API_KEY = # если есть
+YANDEX_IAM_TOKEN = "ВСТАВЬ_IAM_ТОКЕН"
+YANDEX_FOLDER_ID = "ВСТАВЬ_FOLDER_ID"
+MUSIC_API_KEY = "ВСТАВЬ_КЛЮЧ_ОТ_МУЗЫКАЛЬНОГО_API"  # если есть
 # =============================================
 
 logging.basicConfig(level=logging.INFO)
